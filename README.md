@@ -27,6 +27,16 @@ root as-is to any static host.
 
 ## Layout
 
-Three breakpoints, all in the `<style>` block at the top of `index.html`:
-960px (items go 3 → 2 columns), 640px (nav text links and the sticky-bar
-label collapse), 600px (items go to 1 column).
+Breakpoints, all in the `<style>` block at the top of `index.html`:
+960px (items go 3 → 2 columns), 900px (two-column sections stack to one
+column), 640px (nav text links collapse behind a hamburger menu, sticky-bar
+label hides), 600px (items go to 1 column, the "Why us" accordion drops its
+number/spacer columns).
+
+## Sections
+
+- **Why us** (`#promise`) — a three-item accordion ("Our Promise of Unique
+  Value"). The first item is open by default; toggling is handled by the
+  inline script at the bottom of `index.html` (no framework).
+- The header collapses into a hamburger menu (`#bq-menu-btn` /
+  `#bq-mobile-nav`) below 640px.

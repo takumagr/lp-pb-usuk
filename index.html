@@ -34,18 +34,38 @@
 
   .bq-sticky-wrap[hidden]{display:none}
 
+  .bq-menu-btn{display:none}
+  .bq-menu-btn:hover{opacity:.75}
+
+  .bq-acc-btn:hover{opacity:.65!important}
+  .bq-acc-body[hidden]{display:none}
+
+  .bq-mobile-nav{display:grid}
+  .bq-mobile-nav[hidden]{display:none}
+  .bq-mobile-nav a{padding:16px 2px;border-bottom:1px solid rgba(21,21,15,.1)}
+  .bq-mobile-nav a:last-child{border-bottom:none}
+
   @media (max-width:960px){
     .bq-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }
-  @media (max-width:600px){
-    .bq-items{grid-template-columns:minmax(0,1fr)!important}
-    .bq-items dl{font-size:12px!important}
+  @media (max-width:900px){
+    .bq-split{grid-template-columns:minmax(0,1fr)!important;gap:clamp(20px,3vw,32px)!important}
+    .bq-split h2{max-width:22ch}
   }
   @media (max-width:640px){
     .bq-navlink{display:none!important}
     .bq-tag{display:none!important}
+    .bq-menu-btn{display:inline-flex!important}
     .bq-sticky-label{display:none!important}
     .bq-sticky a{flex:1 1 auto!important;text-align:center;justify-content:center}
+  }
+  @media (max-width:600px){
+    .bq-items{grid-template-columns:minmax(0,1fr)!important}
+    .bq-items dl{font-size:12px!important}
+    .bq-acc-body{grid-template-columns:minmax(0,1fr)!important}
+    .bq-acc-body > span{display:none!important}
+    .bq-cta-card{flex-direction:column!important;align-items:flex-start!important;gap:18px!important}
+    .bq-hero-h1{font-size:clamp(42px,13vw,64px)!important}
   }
   @media (prefers-reduced-motion:reduce){
     .bq-sticky{animation:none!important}
@@ -57,17 +77,27 @@
 <div style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)">
 
   <header style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 14px;border-bottom:1px solid rgba(21,21,15,.16);position:sticky;top:0;background:#f2f1ec;z-index:20">
-    <a href="#top" style="display:flex;align-items:baseline;gap:10px">
+    <a href="#top" style="display:flex;align-items:center;gap:10px">
+      <svg width="20" height="20" viewBox="0 0 480 480" fill="#15150f" aria-hidden="true" style="display:block;flex:none"><circle cx="240" cy="122" r="84"></circle><circle cx="122" cy="240" r="84"></circle><circle cx="358" cy="240" r="84"></circle><circle cx="240" cy="358" r="84"></circle></svg>
       <span style="font:500 13px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase">Beyond Quality</span>
       <span class="bq-tag" style="font:400 10px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;color:rgba(21,21,15,.45)">PB / JP</span>
     </a>
     <nav style="display:flex;align-items:center;flex-wrap:wrap;white-space:nowrap;gap:clamp(14px,2.4vw,28px);font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase">
       <a class="bq-navlink" href="#items" style="opacity:.7">Items</a>
+      <a class="bq-navlink" href="#promise" style="opacity:.7">Why us</a>
       <a class="bq-navlink" href="#how" style="opacity:.7">How we work</a>
       <a class="bq-navlink" href="#support" style="opacity:.7">Support</a>
       <a class="bq-btn-outline" href="#contact" style="padding:9px 14px;border:1px solid #15150f;border-radius:2px">Contact</a>
+      <button type="button" class="bq-menu-btn" id="bq-menu-btn" aria-expanded="false" aria-controls="bq-mobile-nav" aria-label="Menu" style="align-items:center;justify-content:center;width:38px;height:38px;background:transparent;border:1px solid rgba(21,21,15,.3);border-radius:2px;cursor:pointer;font:400 14px/1 'IBM Plex Mono',ui-monospace,monospace">≡</button>
     </nav>
   </header>
+
+  <nav class="bq-mobile-nav" id="bq-mobile-nav" hidden style="position:sticky;top:66px;z-index:19;gap:0;background:#f2f1ec;border-bottom:1px solid rgba(21,21,15,.16);font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase">
+    <a href="#items">Items</a>
+    <a href="#promise">Why us</a>
+    <a href="#how">How we work</a>
+    <a href="#support">Support</a>
+  </nav>
 
   <section id="top" style="padding:clamp(48px,9vw,110px) 0 clamp(40px,6vw,72px);border-bottom:1px solid rgba(21,21,15,.16)">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,5vw,64px);align-items:end">
@@ -119,7 +149,7 @@
           <img src="./item-wasabi.webp" width="754" height="754" decoding="async" alt="Japanese wasabi in a 200g foodservice pouch with a minimal English label">
         </div>
         <p style="margin:0;font:400 10px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:rgba(21,21,15,.45)">Fig. 2</p>
-        <h3 style="margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:400">Fresh Wasabi<br><span style="display:block;font:400 11px/1.6 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:rgba(21,21,15,.5);margin-top:6px">Japanese wasabi</span></h3>
+        <h3 style="margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:400">Fresh Wasabi that stays fresh<br><span style="display:block;font:400 11px/1.6 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:rgba(21,21,15,.5);margin-top:6px">Japanese wasabi</span></h3>
         <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:0;border-top:1px solid rgba(21,21,15,.16);font:400 11.5px/1.5 'IBM Plex Mono',ui-monospace,monospace">
           <dt style="padding:9px 12px 9px 0;color:rgba(21,21,15,.5);border-bottom:1px solid rgba(21,21,15,.1)">Specifications</dt><dd style="margin:0;padding:9px 0;text-align:right;border-bottom:1px solid rgba(21,21,15,.1)">200g / foodservice bag</dd>
           <dt style="padding:9px 12px 9px 0;color:rgba(21,21,15,.5);border-bottom:1px solid rgba(21,21,15,.1)">Per case</dt><dd style="margin:0;padding:9px 0;text-align:right;border-bottom:1px solid rgba(21,21,15,.1)">10 bags</dd>
@@ -145,8 +175,55 @@
     </div>
   </section>
 
+  <section id="promise" style="padding:clamp(44px,6vw,88px) 0;border-top:1px solid rgba(21,21,15,.16);scroll-margin-top:80px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.4vw,44px)">
+      <div style="min-width:0;max-width:22ch">
+        <p style="margin:0 0 14px;font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(21,21,15,.45)">Why us</p>
+        <h2 style="margin:0;font-size:clamp(28px,4.6vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:400">Our Promise of Unique Value</h2>
+      </div>
+      <div style="min-width:0;display:grid;gap:0;border-top:1px solid rgba(21,21,15,.16)">
+        <article style="border-bottom:1px solid rgba(21,21,15,.12)">
+          <button type="button" class="bq-acc-btn" aria-expanded="true" aria-controls="bq-acc-body-1" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:clamp(12px,2vw,22px);padding:clamp(18px,2.4vw,26px) 0;background:transparent;border:none;text-align:left;cursor:pointer">
+            <span style="font:400 11px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:rgba(21,21,15,.35)">01</span>
+            <span style="min-width:0;font-size:clamp(16px,1.9vw,21px);line-height:1.35;letter-spacing:-.015em">“JAPAN QUALITY” — Minimizing risks through uncompromising Japanese quality</span>
+            <span class="bq-acc-mark" style="font:400 15px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:rgba(21,21,15,.45)">−</span>
+          </button>
+          <div class="bq-acc-body" id="bq-acc-body-1" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);padding:0 0 clamp(22px,3vw,30px)">
+            <span style="font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;visibility:hidden">01</span>
+            <p style="margin:0;min-width:0;max-width:62ch;font-size:15.5px;line-height:1.7;color:rgba(21,21,15,.78)">Quality-related complaints and recalls can be fatally damaging to a business. We fundamentally review product safety by applying Japan’s rigorous quality standards, which pay meticulous attention to detail. We deliver the ultimate value of peace of mind to you and your customers.</p>
+            <span style="width:15px"></span>
+          </div>
+        </article>
+        <article style="border-bottom:1px solid rgba(21,21,15,.12)">
+          <button type="button" class="bq-acc-btn" aria-expanded="false" aria-controls="bq-acc-body-2" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:clamp(12px,2vw,22px);padding:clamp(18px,2.4vw,26px) 0;background:transparent;border:none;text-align:left;cursor:pointer">
+            <span style="font:400 11px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:rgba(21,21,15,.35)">02</span>
+            <span style="min-width:0;font-size:clamp(16px,1.9vw,21px);line-height:1.35;letter-spacing:-.015em">“MOTTAINAI” — The magic of reducing waste and enhancing flavor enabled by our “Special Sauce”</span>
+            <span class="bq-acc-mark" style="font:400 15px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:rgba(21,21,15,.45)">+</span>
+          </button>
+          <div class="bq-acc-body" id="bq-acc-body-2" hidden style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);padding:0 0 clamp(22px,3vw,30px)">
+            <span style="font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;visibility:hidden">02</span>
+            <p style="margin:0;min-width:0;max-width:62ch;font-size:15.5px;line-height:1.7;color:rgba(21,21,15,.78)">Fresh meat and fish approaching their expiration dates are by no means “garbage.” With the traditional wisdom of making full use of ingredients without waste, we Japanese have created our unique “Special Sauce” inspired by the spirit of “Mottainai” (waste reduction). Using this sauce not only extends the expiration date but also transforms the products into even more delicious and valuable items.</p>
+            <span style="width:15px"></span>
+          </div>
+        </article>
+        <article style="border-bottom:1px solid rgba(21,21,15,.16)">
+          <button type="button" class="bq-acc-btn" aria-expanded="false" aria-controls="bq-acc-body-3" style="width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:clamp(12px,2vw,22px);padding:clamp(18px,2.4vw,26px) 0;background:transparent;border:none;text-align:left;cursor:pointer">
+            <span style="font:400 11px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:rgba(21,21,15,.35)">03</span>
+            <span style="min-width:0;font-size:clamp(16px,1.9vw,21px);line-height:1.35;letter-spacing:-.015em">“HIDDEN GEMS” — Discovering yet-unseen uniquely Japanese items</span>
+            <span class="bq-acc-mark" style="font:400 15px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:rgba(21,21,15,.45)">+</span>
+          </button>
+          <div class="bq-acc-body" id="bq-acc-body-3" hidden style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);padding:0 0 clamp(22px,3vw,30px)">
+            <span style="font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;visibility:hidden">03</span>
+            <p style="margin:0;min-width:0;max-width:62ch;font-size:15.5px;line-height:1.7;color:rgba(21,21,15,.78)">Are you looking for “Japan’s hidden treasures that no one knows yet” rather than common products available on the market? We discover wonderful and unique items slumbering across Japan and deliver them to you. We support you in building a distinctive product lineup that your competitors cannot imitate.</p>
+            <span style="width:15px"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="how" style="padding:clamp(44px,6vw,88px) 0;border-top:1px solid rgba(21,21,15,.16);scroll-margin-top:80px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px)">
+    <div class="bq-split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px)">
       <div style="min-width:0">
         <p style="margin:0 0 14px;font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(21,21,15,.45)">How we work</p>
         <h2 style="margin:0;font-size:clamp(28px,4.6vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:400">Supported by<br>Japanese expertise</h2>
@@ -164,7 +241,7 @@
   </section>
 
   <section id="support" style="padding:clamp(44px,6vw,88px) 0;border-top:1px solid rgba(21,21,15,.16);scroll-margin-top:80px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);align-items:start">
+    <div class="bq-split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);align-items:start">
       <div style="min-width:0">
         <p style="margin:0 0 14px;font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(21,21,15,.45)">Support</p>
         <h2 style="margin:0;font-size:clamp(26px,4vw,44px);line-height:1.06;letter-spacing:-.028em;font-weight:400">Want it in your local area too? Let us know</h2>
@@ -179,7 +256,7 @@
 
 <section id="contact" style="background:#15150f;color:#f2f1ec;scroll-margin-top:70px">
   <div style="max-width:1240px;margin:0 auto;padding:clamp(52px,8vw,112px) clamp(16px,4vw,44px) clamp(44px,6vw,88px)">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
+    <div class="bq-split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
       <div style="min-width:0">
         <h2 style="margin:0 0 clamp(20px,3vw,30px);font-size:clamp(32px,5.6vw,62px);line-height:1.02;letter-spacing:-.03em;font-weight:400">Shall we expand it together?</h2>
         <p style="margin:0;font-size:clamp(16px,1.9vw,20px);line-height:1.55;max-width:38ch;color:rgba(242,241,236,.78)">Our products have not reached anyone yet. They are waiting to be shipped to you.</p>
@@ -198,7 +275,7 @@
   </div>
   <div style="border-top:1px solid rgba(242,241,236,.16)">
     <div style="max-width:1240px;margin:0 auto;padding:22px clamp(16px,4vw,44px) 30px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font:400 10.5px/1.6 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,241,236,.5)">
-      <span>Beyond Quality — Private brand from Japan</span>
+      <span style="display:flex;align-items:center;gap:10px"><svg width="16" height="16" viewBox="0 0 480 480" fill="rgba(242,241,236,.6)" aria-hidden="true" style="display:block;flex:none"><circle cx="240" cy="122" r="84"></circle><circle cx="122" cy="240" r="84"></circle><circle cx="358" cy="240" r="84"></circle><circle cx="240" cy="358" r="84"></circle></svg>Beyond Quality — Private brand from Japan</span>
       <span>© 2026</span>
     </div>
   </div>
@@ -239,6 +316,38 @@
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update, { passive: true });
   update();
+})();
+
+(function () {
+  var menuBtn = document.getElementById("bq-menu-btn");
+  var mobileNav = document.getElementById("bq-mobile-nav");
+  if (!menuBtn || !mobileNav) return;
+
+  function setOpen(open) {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕" : "≡";
+    mobileNav.hidden = !open;
+  }
+
+  menuBtn.addEventListener("click", function () {
+    setOpen(menuBtn.getAttribute("aria-expanded") !== "true");
+  });
+  Array.prototype.forEach.call(mobileNav.querySelectorAll("a"), function (a) {
+    a.addEventListener("click", function () { setOpen(false); });
+  });
+})();
+
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".bq-acc-btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      var body = document.getElementById(btn.getAttribute("aria-controls"));
+      var mark = btn.querySelector(".bq-acc-mark");
+      btn.setAttribute("aria-expanded", String(!open));
+      if (body) body.hidden = open;
+      if (mark) mark.textContent = open ? "+" : "−";
+    });
+  });
 })();
 </script>
 
