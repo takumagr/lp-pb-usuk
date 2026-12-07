@@ -26,10 +26,12 @@ No scripts. The FAQ uses native `<details>`.
 
 - **CTA link** — the enquiry buttons point at `https://tally.so/r/aQkq2E`.
   Search `tally.so` in `index.html` to change it.
-- **Placeholder figures** — the 15% fee is decided. The 48 hours, step
-  durations, traditional-sourcing costs and 30–40% margin are placeholders.
-  The bar at the top of the page (`.draft`) says so; delete that block once
-  the figures are confirmed.
+- **Figures** — the fee is a flat 15% (why us, pricing, FAQ). The 48 hours,
+  step durations, traditional-sourcing costs and 30–40% margin were adapted
+  from a reference page; update them in place if they change.
+- **Icons and illustrations** — inline SVG. The 24px icons are `<symbol>`s
+  in the sprite at the top of `<body>` (`#i-…`); the factory → ship → store
+  illustration is `#il-route`, used in the hero and the closing block.
 - **Photos** — the `.webp` item photos are no longer used by the page.
 
 ## Layout
