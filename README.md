@@ -1,7 +1,7 @@
 # Beyond Quality — LP
 
-Private brand (PB) landing page for Western retail buyers, built from the
-Claude Design prototype `Beyond Quality LP.dc.html`.
+Landing page for European retail buyers: sourcing from Japanese food
+factories (matching, sampling, production/QC, export logistics).
 
 Plain static HTML — no build step, no dependencies. Deploy the repository
 root as-is to any static host.
@@ -10,42 +10,31 @@ root as-is to any static host.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole page: markup, styles and the scripts below |
-| `item-sauce.webp` / `item-wasabi.webp` / `item-kinako.webp` | Product photos (Fig. 1–3) |
+| `index.html` | The whole page: markup and styles |
+| `item-sauce.webp` / `item-wasabi.webp` / `item-kinako.webp` | Product photos from the previous version (unused) |
 | `favicon.svg` | Tab icon |
 
 ## Page structure
 
-Hero → spec strip → **Problem** → **Cases** (accordion) → Items → How we
-work → Support → Contact.
+Hero → fact strip → **Why us** (4 strengths) → **Categories** (4) →
+**Process** (5 steps) → **Pricing** (traditional vs Beyond Quality) →
+Learn more / Related reading → **FAQ** → Contact.
 
-## Scripts
-
-Three small behaviours at the bottom of `index.html`:
-
-- **Case accordion** — Case 01 opens by default; each button toggles its
-  body and swaps the `+` / `−` mark. Cases open independently.
-- **Mobile menu** — the `≡` button appears at 640px and below and opens
-  the stacked nav; selecting a link closes it.
-- **Sticky CTA** — appears once the hero has scrolled past, and hides
-  again as the contact block comes into view.
+No scripts. The FAQ uses native `<details>`.
 
 ## Editing
 
-- **CTA link** — the enquiry button points at `https://tally.so/r/aQkq2E`.
+- **CTA link** — the enquiry buttons point at `https://tally.so/r/aQkq2E`.
   Search `tally.so` in `index.html` to change it.
-- **Product specs** — each item's numbers live in its `<dl>` block
-  (`Specifications` / `Per case` / `Price` / `Lead time`).
-  The current figures are placeholders from the design.
-- **Case copy** — each case is an `<article>` with a Problem and a
-  Solution paragraph.
-- **Photos** — replace the `.webp` files, keeping the same filenames.
-  They are rendered with `object-fit: cover` in a 4:5 frame, so a portrait
-  crop sits best.
+- **Figures** — the fee is a flat 15% (why us, pricing, FAQ). The 48 hours,
+  step durations, traditional-sourcing costs and 30–40% margin were adapted
+  from a reference page; update them in place if they change.
+- **Icons and illustrations** — inline SVG. The 24px icons are `<symbol>`s
+  in the sprite at the top of `<body>` (`#i-…`); the factory → ship → store
+  illustration is `#il-route`, used in the hero and the closing block.
+- **Photos** — the `.webp` item photos are no longer used by the page.
 
 ## Layout
 
-Four breakpoints, all in the `<style>` block at the top of `index.html`:
-900px (two-column splits stack), 960px (items go 3 → 2 columns), 640px
-(nav text links collapse into the `≡` menu), 600px (items go to 1 column;
-case bodies and the CTA card stack).
+Each section carries its own `<style>` block just above its markup.
+Two-column splits stack at 900px; grids collapse at 820px / 1000px / 560px.
